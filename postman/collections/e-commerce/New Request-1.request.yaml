@@ -1,0 +1,5 @@
+$kind: http-request
+name: New Request
+url: http://localhost:5001/register
+method: POST
+order: 2000

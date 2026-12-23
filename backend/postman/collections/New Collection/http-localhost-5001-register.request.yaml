@@ -1,0 +1,9 @@
+$kind: http-request
+name: http://localhost:5001/register
+description: ""
+url: http://localhost:5001/register
+method: POST
+body:
+  type: json
+  content: ""
+order: 1797853197261

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "maxx",
+    "price": 450,
+    "brand": "LG",
+    "category": "mobile"
+  },
+  {
+    "name": "m 40 pro",
+    "price": 500,
+    "brand": "samsung",
+    "category": "mobile"
+  },
+  {
+    "name": "u10",
+    "price": 430,
+    "brand": "vivo",
+    "category": "mobile"
+  }
+]
