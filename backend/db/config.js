@@ -5,4 +5,3 @@
 const mongoose= require ('mongoose'); // 1- require
 mongoose.connect("mongodb://localhost:27017/e-commerce");  // 2 -- connection
 
-
