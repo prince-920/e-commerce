@@ -1,6 +1,9 @@
 // creating login ui interface
 
-import React from "react";
+import React, { useEffect ,useState} from "react";
+
+import { useNavigate } from "react-router-dom";
+
 
 
 
@@ -9,8 +12,41 @@ import React from "react";
 const Login =()=>{
     const [email,setEmail]=React.useState('');
     const [password,setPassword]=React.useState('');
-const handleLogin=()=>{
-    console.warn(email,password);
+    const Navigate =useNavigate();
+
+    // ye solve karta h ki agr data localstorage se delete ho gya h then ap url se login nhi kar sakte 
+        useEffect(()=>{
+            const auth =localStorage.getItem('user');
+            if ( auth){
+                Navigate('/')
+            }
+    
+        })
+
+
+const handleLogin= async()=>{
+    console.warn("email,password" ,email,password);
+
+    let result=await fetch('http://localhost:5001/login',{
+        method:'post',
+        body:JSON.stringify({email,password}),
+        headers:{
+            'content-type':'application/json'
+        }
+    });
+    result = await result.json();
+        console.warn(result)
+        if ( result.name){
+            // local storage me stringify karke set karte h
+            localStorage.setItem("user",JSON.stringify(result));// need to make navige now for navigation
+Navigate("/")
+        }
+        else{
+            alert("please enter correct details ☹️")
+        }
+
+
+
 }
 
 

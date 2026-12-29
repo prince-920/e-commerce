@@ -26,11 +26,23 @@ const Nav=()=>{
             <li><Link to="/profile">Profile </Link></li>
             {/* If the user is logged in, show Logout instead of Signin */}
 
-            <li>{auth?<Link onClick={logout} to="/signup">Logout</Link>:
-                <Link to ="/signup">SignUp</Link>}
-                </li>
+            
           
-             <li><Link to="/login">Login page</Link></li>
+
+{
+   auth?<li><Link onClick={logout} to="/signup">Logout</Link></li>
+   :<> 
+   <li><Link to="/signup">Sign Up</Link></li>
+   <li><Link to="/login">Login</Link></li>
+   
+   
+   </>
+
+
+
+
+}
+
 
 
         </ul>
@@ -44,4 +56,3 @@ export default Nav;
 
 
 
-  
