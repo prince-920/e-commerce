@@ -49,6 +49,8 @@ const SignUp = () => {
         // storing data in local storage in browser 
         localStorage.setItem("user",JSON.stringify(result));
 
+        
+
 
 
 

@@ -1,9 +1,9 @@
-const express=require('express')
-const app= express();
+const express = require('express')
+const app = express();
 
-const User =require("./db/User")
+const User = require("./db/User")
 
-const cors =require("cors");
+const cors = require("cors");
 
 require('./db/config')
 
@@ -31,23 +31,54 @@ app.use(express.json());
 app.use(cors());
 
 
-// api route endpoint
-app.post("/register", async (req,resp)=>{
+// api route endpoints
+
+//1 -- register route
+app.post("/register", async (req, resp) => {
     resp.send(req.body); // ye help karta h ki apko result me inside terminal/ postman / react apko same data mile jo ,apne postman ya react ke through bheja h
-let user = new User(req.body); // naya user bana diya in db
-let result = await user.save();
-resp.send(result);
+    let user = new User(req.body); // naya user bana diya in db
+    let result = await user.save();
+
+    // deleting password
+    result=result.toObject();
+    delete result.password; 
+
+
+    resp.send(result);
+
 
 });
 
+// 2--- login route
+app.post("/login", async (req, resp) => {
+    //resp.send(req.body); // jo req body se mili h wahi response bhej diya
 
+    // now fetching data from the db
+    let user = await User.findOne(req.body).select("-password");
+
+    if ( req.body.password&& req.body.email){
+         if (user) {
+        resp.send(user);
+    }
+    else {
+        resp.send({ result: "No user found" })
+    }
+
+    }
+    else{
+        resp.send({result:"No user found"})
+    }
+
+   
+
+
+})
 
 
 
 
 
 //app.listen(5001);
-
-app.listen(5001,()=>{
+app.listen(5001, () => {
     console.log("server is running on port 5001");
 })
