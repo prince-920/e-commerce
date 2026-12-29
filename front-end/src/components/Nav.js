@@ -30,6 +30,8 @@ const Nav=()=>{
                 <Link to ="/signup">SignUp</Link>}
                 </li>
           
+             <li><Link to="/login">Login page</Link></li>
+
 
         </ul>
      

@@ -8,6 +8,8 @@ import Footer from './components/Footer';
 import SignUp from './components/SignUp';
 import PrivateComponent from './components/PrivateComponent';
 
+import Login from './components/Login';
+
 function App() {
   return (
     <div className="App">
@@ -15,6 +17,7 @@ function App() {
       <Nav />
       <Routes>
 
+// protected routes
         <Route element ={<PrivateComponent/>}>
         <Route path="/" element={<h1>product listing component</h1>}/> // "/" path pe ye browser page khulega
         <Route path="/add" element={<h1>Add Product component</h1>}/>
@@ -23,8 +26,12 @@ function App() {
         <Route path="/logout" element={<h1> logout component</h1>}/>
         </Route>
 
-
+// unprotected routes 
         <Route path='/signup' element={<SignUp/> }/>// component is fed here 
+
+        <Route path='/Login' element={<Login/>}/>
+
+
       </Routes>
       </BrowserRouter>
 

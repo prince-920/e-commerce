@@ -47,6 +47,11 @@
 
 }
 
+.login{
+    margin: 50px;
+
+}
+
 .appButton{
   background-color: burlywood;
   cursor: pointer;
