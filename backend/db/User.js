@@ -1,3 +1,6 @@
+
+// it contains schema /model of user
+
 const mongoose= require ('mongoose');
 
 const userSchema =new mongoose.Schema({

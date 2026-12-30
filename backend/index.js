@@ -1,7 +1,9 @@
 const express = require('express')
 const app = express();
 
+// importing schemas
 const User = require("./db/User")
+const Product=require("./db/Product")
 
 const cors = require("cors");
 
@@ -68,13 +70,20 @@ app.post("/login", async (req, resp) => {
     else{
         resp.send({result:"No user found"})
     }
-
-   
-
-
 })
 
 
+// add product route
+
+app.post("/add-product",async(req,resp)=>{
+    let product= new Product(req.body);
+        let result = await product.save();
+        resp.send(result)
+
+
+
+
+})
 
 
 
