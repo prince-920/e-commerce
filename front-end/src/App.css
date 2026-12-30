@@ -51,6 +51,9 @@
     margin: 50px;
 
 }
+.nav-right{
+  text-align: right;
+}
 
 .appButton{
   background-color: burlywood;
@@ -104,4 +107,13 @@ width: 100px;
   to {
     transform: rotate(360deg);
   }
+}
+
+
+.logo{
+  width: 45px;
+  float: left;
+  border-radius: 50px;
+  margin: 3px;
+  margin-left: 10px;
 }
